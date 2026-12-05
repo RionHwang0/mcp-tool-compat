@@ -2,8 +2,13 @@
 
 Find known incompatibilities in an MCP tools/list snapshot before sending tool definitions to a model provider. The offline checker reports the tool, profile, JSON Pointer and reason for each finding. It leaves schemas untouched.
 
+Install the published GitHub release with npm:
+
 ```sh
-npm install mcp-tool-compat
+npm install https://github.com/RionHwang0/mcp-tool-compat/releases/download/v0.1.0/mcp-tool-compat-0.1.0.tgz
+```
+
+```sh
 npx mcp-tool-compat --profile openai-strict --json tools.json
 ```
 
