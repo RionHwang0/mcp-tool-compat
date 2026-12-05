@@ -1,0 +1,28 @@
+name: Cloudflare schema regression
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install the published checker as a consumer
+        run: npm install --prefix "$RUNNER_TEMP/consumer" --no-save mcp-tool-compat@0.1.0
+      - name: Check the finding for each provider profile
+        shell: bash
+        run: |
+          status=0
+          "$RUNNER_TEMP/consumer/node_modules/.bin/mcp-tool-compat" --json examples/cloudflare-391.json > findings.json || status=$?
+          test "$status" = 1
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import { readFileSync } from "node:fs";
+          const findings = JSON.parse(readFileSync("findings.json"));
+          const location = "/properties/primary_location_hint/anyOf/0/not";
+          const profiles = findings.filter(f => f.path === location).map(f => f.profile).sort();
+          assert.deepEqual(profiles, ["anthropic-strict", "gemini-parameters", "openai-strict"]);
+          JS

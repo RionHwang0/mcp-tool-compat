@@ -1,0 +1,31 @@
+{
+  "tools": [
+    {
+      "name": "d1_database_create",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "primary_location_hint": {
+            "anyOf": [
+              {
+                "not": {}
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "wnam",
+                  "enam",
+                  "weur",
+                  "eeur",
+                  "apac",
+                  "oc"
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  ]
+}
