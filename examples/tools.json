@@ -1,0 +1,7 @@
+{
+  "tools": [
+    {"name":"search","inputSchema":{"type":"object","properties":{"q":{"type":"string"}},"required":["q"],"additionalProperties":false}},
+    {"name":"lookup","inputSchema":{"type":"object","properties":{"page":{"type":"integer"}},"additionalProperties":false}},
+    {"name":"label","inputSchema":{"type":"object","properties":{"tag":{"anyOf":[{"type":"string"},{"not":{}}]}},"required":["tag"],"additionalProperties":false}}
+  ]
+}
